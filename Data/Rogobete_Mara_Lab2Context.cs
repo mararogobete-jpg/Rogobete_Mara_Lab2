@@ -16,6 +16,16 @@ namespace Rogobete_Mara_Lab2.Data
 
         public DbSet<Rogobete_Mara_Lab2.Models.Book> Book { get; set; } = default!;
         public DbSet<Rogobete_Mara_Lab2.Models.Publisher> Publisher { get; set; } = default!;
+        public DbSet<Rogobete_Mara_Lab2.Models.Author> Author { get; set; } = default!;
+        public DbSet<Rogobete_Mara_Lab2.Models.BookCategory> BookCategory { get; set; } = default!;
+        public DbSet<Rogobete_Mara_Lab2.Models.Category> Category { get; set; } = default!;
+
+        // added plural aliases so both `_context.Authors` and `_context.Author` compile
+        public DbSet<Rogobete_Mara_Lab2.Models.Book> Books { get; set; } = default!;
+        public DbSet<Rogobete_Mara_Lab2.Models.Publisher> Publishers { get; set; } = default!;
         public DbSet<Rogobete_Mara_Lab2.Models.Author> Authors { get; set; } = default!;
+        public DbSet<Rogobete_Mara_Lab2.Models.BookCategory> BookCategories { get; set; } = default!;
+        public DbSet<Rogobete_Mara_Lab2.Models.Category> Categories { get; set; } = default!;
     }
 }
+
