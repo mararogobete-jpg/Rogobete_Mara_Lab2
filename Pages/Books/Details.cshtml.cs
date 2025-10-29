@@ -28,15 +28,25 @@ namespace Rogobete_Mara_Lab2.Pages.Books
                 return NotFound();
             }
 
-            var book = await _context.Book.FirstOrDefaultAsync(m => m.ID == id);
-            if (book == null)
+            Book = await _context.Book
+        .Include(b => b.Author)                 // 1. Adaugă Autorul
+        .Include(b => b.BookCategories)         // 2. Adaugă tabela de joncțiune
+            .ThenInclude(bc => bc.Category)     // 3. Adaugă Categoria din tabela de joncțiune
+        .AsNoTracking() // Bună practică pentru paginile de citire (read-only)
+        .FirstOrDefaultAsync(m => m.ID == id);
+
+            //var book = await _context.Book.FirstOrDefaultAsync(m => m.ID == id);
+
+
+            if (Book == null)
             {
                 return NotFound();
             }
-            else
-            {
-                Book = book;
-            }
+            //else
+            //{
+            //    Book = book;
+            //}
+
             return Page();
         }
     }

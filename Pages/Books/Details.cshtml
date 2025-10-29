@@ -21,7 +21,7 @@
             @Html.DisplayNameFor(model => model.Book.Author)
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Book.Author)
+            @Html.DisplayFor(model => model.Book.Author.FullName)
         </dd>
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.Book.Price)
@@ -35,6 +35,21 @@
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.Book.PublishingDate)
         </dd>
+        <dt class="col-sm-2">
+            Categories
+            @* @Html.DisplayNameFor(model => model.Book.BookCategories) *@
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.Book.BookCategories != null)
+            {
+                @foreach (var category in Model.Book.BookCategories)
+                {
+                    @category.Category.CategoryName <br />
+                }
+            }
+           @* @Html.DisplayFor(model => model.Book.BookCategories) *@
+        </dd>
+
     </dl>
 </div>
 <div>

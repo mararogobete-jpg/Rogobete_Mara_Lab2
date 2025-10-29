@@ -21,13 +21,11 @@ namespace Rogobete_Mara_Lab2.Pages.Categories
 
         public IActionResult OnGet()
         {
-        ViewData["BookId"] = new SelectList(_context.Book, "ID", "ID");
-        ViewData["CategoryId"] = new SelectList(_context.Set<Category>(), "Id", "Id");
             return Page();
         }
 
         [BindProperty]
-        public BookCategory BookCategory { get; set; } = default!;
+        public Category Category { get; set; } = default!;
 
         // For more information, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
@@ -37,7 +35,7 @@ namespace Rogobete_Mara_Lab2.Pages.Categories
                 return Page();
             }
 
-            _context.BookCategory.Add(BookCategory);
+            _context.Category.Add(Category);
             await _context.SaveChangesAsync();
 
             return RedirectToPage("./Index");

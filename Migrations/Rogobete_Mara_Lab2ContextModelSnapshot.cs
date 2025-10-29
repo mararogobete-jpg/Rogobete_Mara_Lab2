@@ -54,6 +54,9 @@ namespace Rogobete_Mara_Lab2.Migrations
                     b.Property<int?>("AuthorID")
                         .HasColumnType("int");
 
+                    b.Property<int?>("CategoryID")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(6,2)");
 
@@ -70,6 +73,8 @@ namespace Rogobete_Mara_Lab2.Migrations
                     b.HasKey("ID");
 
                     b.HasIndex("AuthorID");
+
+                    b.HasIndex("CategoryID");
 
                     b.HasIndex("PublisherID");
 
@@ -136,8 +141,12 @@ namespace Rogobete_Mara_Lab2.Migrations
             modelBuilder.Entity("Rogobete_Mara_Lab2.Models.Book", b =>
                 {
                     b.HasOne("Rogobete_Mara_Lab2.Models.Author", "Author")
-                        .WithMany()
+                        .WithMany("Books")
                         .HasForeignKey("AuthorID");
+
+                    b.HasOne("Rogobete_Mara_Lab2.Models.Category", null)
+                        .WithMany("Books")
+                        .HasForeignKey("CategoryID");
 
                     b.HasOne("Rogobete_Mara_Lab2.Models.Publisher", "Publisher")
                         .WithMany("Books")
@@ -167,6 +176,11 @@ namespace Rogobete_Mara_Lab2.Migrations
                     b.Navigation("Category");
                 });
 
+            modelBuilder.Entity("Rogobete_Mara_Lab2.Models.Author", b =>
+                {
+                    b.Navigation("Books");
+                });
+
             modelBuilder.Entity("Rogobete_Mara_Lab2.Models.Book", b =>
                 {
                     b.Navigation("BookCategories");
@@ -175,6 +189,8 @@ namespace Rogobete_Mara_Lab2.Migrations
             modelBuilder.Entity("Rogobete_Mara_Lab2.Models.Category", b =>
                 {
                     b.Navigation("BookCategories");
+
+                    b.Navigation("Books");
                 });
 
             modelBuilder.Entity("Rogobete_Mara_Lab2.Models.Publisher", b =>
