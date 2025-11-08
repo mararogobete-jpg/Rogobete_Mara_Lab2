@@ -26,6 +26,8 @@ namespace Rogobete_Mara_Lab2.Data
         public DbSet<Rogobete_Mara_Lab2.Models.Author> Authors { get; set; } = default!;
         public DbSet<Rogobete_Mara_Lab2.Models.BookCategory> BookCategories { get; set; } = default!;
         public DbSet<Rogobete_Mara_Lab2.Models.Category> Categories { get; set; } = default!;
+        public DbSet<Rogobete_Mara_Lab2.Models.Member> Member { get; set; } = default!;
+        public DbSet<Rogobete_Mara_Lab2.Models.Borrowing> Borrowing { get; set; } = default!;
     }
 }
 
